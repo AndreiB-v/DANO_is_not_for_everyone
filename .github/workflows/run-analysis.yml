@@ -1,0 +1,36 @@
+name: Run Python Analysis
+
+# Этот блок указывает, когда запускать робота
+on:
+  push: # Запускать при каждом изменении в ветке main
+    branches: [ main ]
+  workflow_dispatch: # Добавляет кнопку для ручного запуска
+
+jobs:
+  run-analysis:
+    runs-on: ubuntu-latest # Робот будет работать на виртуальной машине с Ubuntu
+    steps:
+      # 1. Копируем файлы из вашего репозитория на виртуальную машину
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Устанавливаем Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 3. Устанавливаем нужные библиотеки из вашего файла requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # 4. Запускаем ваш скрипт
+      - name: Run analysis script
+        run: python analysis.py
+
+      # 5. Сохраняем все результаты (таблицы и графики) как артефакт
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: analysis-output # Название архива с результатами
+          path: output/ # Папка, которую нужно сохранить
