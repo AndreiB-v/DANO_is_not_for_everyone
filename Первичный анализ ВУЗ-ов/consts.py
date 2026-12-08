@@ -41,8 +41,9 @@ CITES = ['RINZCitesPer100Faculty', 'WoSCitesPer100Faculty', 'ScopusCitesPer100Fa
 # uniIncomeOutBudgetShare - доля внебюджетного дохода
 # uniIncomeGovBudgetShare - доля доходов от государства
 # uniIncomeRegBudgetShare - доля доходов от региона
-UNI_INCOME = ['uniIncomeAll', 'uniIncomePerFaculty', 'uniAllIncomesPerStudent', 'uniIncomeOutBudgetShare',
-              'uniIncomeGovBudgetShare', 'uniIncomeRegBudgetShare']
+UNI_INCOME_ALL = ['uniIncomeAll', 'uniIncomePerFaculty', 'uniAllIncomesPerStudent']
+UNI_INCOME_BY_CATEGORY = ['uniIncomeOutBudgetShare', 'uniIncomeGovBudgetShare', 'uniIncomeRegBudgetShare',
+                          'RnDIncomesPerFaculty']
 
 # ЕГЭ и олимпиады
 SCORE = ['averageScore', 'averageScoreBudget', 'averageScorePay', 'minAverageScore']
@@ -63,8 +64,8 @@ STUDENT_BY_STAGES = ['studentsBAShare', 'studentsMAShare', 'aspStudents', 'aspSt
 
 # преподаватели
 FACULTY_WAGE = ['averageWageFacultyTeaching', 'facultyWageToRegionalAverage']  # зарплата
-FACULTY_AGE = ['facultyYoungShare', 'facultyUnder65Share', 'faculty40_64Share', 'faculty65plusShare',
-               'cleverFacultyShare']  # возраст
+FACULTY_AGE = ['facultyYoungShare', 'faculty40_64Share', 'faculty65plusShare',
+               'cleverFacultyShare', 'facultyUnder65Share']  # возраст
 # workers - количество работников
 # facultyTeaching - количество преподавателей
 # facultyResearch - количество научных работников
@@ -79,7 +80,7 @@ FACULTY_SCIENTISTS = ['PhDFacultyTeachingShare', 'facultyCandidatesShare', 'facu
                       'defendedFacultyShare', 'grantsPer100Faculty']
 
 NUMERIC_COLUMNS = (RnD + PUBLICATIONS + PAPERS + CITES +
-                   UNI_INCOME + SCORE + OLYMPIAD + FOREIGN_STUDENTS +
+                   UNI_INCOME_ALL + UNI_INCOME_BY_CATEGORY + SCORE + OLYMPIAD + FOREIGN_STUDENTS +
                    FOREIGN_FACULTY + STUDENTS_COUNT + STUDENTS_OFFLINE +
                    STUDENT_BY_STAGES + FACULTY_WAGE + FACULTY_AGE +
                    FACULTY_COUNT + FACULTY_SCIENTISTS + ['ID', 'year', 'headID'])
