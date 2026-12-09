@@ -88,20 +88,9 @@ f = d.query("priority2030_stage1 == 1 or priority2030 == 0")
 t = f.pivot(index=["region", "priority2030_stage1", "ID"], columns="year", values="uniIncomeAll")
 r = growth(t[2020],t[2024])
 m = r.groupby(level=[0,1]).median().unstack().rename(columns={0:"Вне программы",1:"Первая волна"})
-for start in range(0,len(m),20):
-    graph("Рост доходов по регионам, 2020–2024", m.iloc[start:start+20], "%")
 graph("Рост доходов в четырёх группах регионов", m.dropna().groupby(groups).median(), "%")
 w, u = t.xs(1,level=1), t.xs(0,level=1)
-for name, z in [("Первая волна",w),("Вне программы",u)]:
-    annual = pd.DataFrame({"До 2021":100*((z[2020]/z[2018])**.5-1),
-                           "После 2020":100*((z[2024]/z[2020])**.25-1)})
-    annual = annual.groupby(level="region").median()
-    for start in range(0,len(annual),20):
-        graph(f"Годовой рост — {name}", annual.iloc[start:start+20], "%")
-total = u.groupby(level="region").sum()
-ctrl = pd.DataFrame({"Медианный рост":m["Вне программы"], "Рост суммы":growth(total[2020],total[2024])}).dropna()
-for start in range(0,len(ctrl),20):
-    graph("Рост доходов вузов вне программы", ctrl.iloc[start:start+20], "%")
+graph("Суммарные доходы вузов вне программы", (u.sum()/1e6).to_frame("Млрд рублей"))
 factor = (u[2024]/u[2020]).groupby(level="region").median()
 w = w.join(factor.rename("Темп"), on="region").dropna()
 s = pd.Series({"2020, факт":w[2020].sum(), "2024, по местным темпам":(w[2020]*w.Темп).sum(),
