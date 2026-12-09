@@ -42,8 +42,7 @@ CITES = ['RINZCitesPer100Faculty', 'WoSCitesPer100Faculty', 'ScopusCitesPer100Fa
 # uniIncomeGovBudgetShare - доля доходов от государства
 # uniIncomeRegBudgetShare - доля доходов от региона
 UNI_INCOME_ALL = ['uniIncomeAll', 'uniIncomePerFaculty', 'uniAllIncomesPerStudent']
-UNI_INCOME_BY_CATEGORY = ['uniIncomeOutBudgetShare', 'uniIncomeGovBudgetShare', 'uniIncomeRegBudgetShare',
-                          'RnDIncomesPerFaculty']
+UNI_INCOME_BY_CATEGORY = ['uniIncomeOutBudgetShare', 'uniIncomeGovBudgetShare', 'uniIncomeRegBudgetShare']
 
 # ЕГЭ и олимпиады
 SCORE = ['averageScore', 'averageScoreBudget', 'averageScorePay', 'minAverageScore']
